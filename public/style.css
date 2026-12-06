@@ -195,7 +195,8 @@ section:not([class]) { padding: 72px 0; }
   .worries li::after { left: 25px; }
   .answer { font-size: 17px; text-align: left; }
 
-  .promise, .topics,   .promise-item { padding: 24px 20px; }
+  .promise, .topics { grid-template-columns: 1fr; gap: 14px; }
+  .promise-item { padding: 24px 20px; }
   .staff { grid-template-columns: 1fr; gap: 24px; }
   .staff-img img { aspect-ratio: 1 / 1; }
   .topic { padding: 20px; }
