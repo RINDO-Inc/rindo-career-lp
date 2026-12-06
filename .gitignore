@@ -2,3 +2,7 @@
 node_modules/
 .env
 .env.local
+.wrangler/
+
+# ローカル検証用の環境変数（トークンを含むため絶対にコミットしない）
+.dev.vars

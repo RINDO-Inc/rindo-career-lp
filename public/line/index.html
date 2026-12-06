@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINEへ移動します | 林業の仕事 無料オンライン相談 RINDO</title>
+<meta name="description" content="RINDOの公式LINEへ移動しています。">
+<!-- 検索結果に表示させない（中継ページのため） -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<!-- 公式LINEへの遷移を計測するための中継ページ。
+     LINEは外部サイトのためページ遷移が発生せず、/thanks/ と同じURLベースの計測ができない。
+     このページを一度表示させることで、GTM経由でGA4とMetaピクセルへPageViewを送る。
+     Metaのカスタムコンバージョン「LINE登録（面談LP）」はこのURLを条件にしている。
+
+     遷移先は lin.ee の素のリンクではなく、エルメのQRコードアクション
+     「面談LP_LINE相談」が発行した専用URL。ここから新しく友だちになった人には
+     自動でタグ「面談LP経由」が付き、面談・入職までの追跡ができる。
+     このURLを素のlin.eeに戻すと経路の記録が止まるので注意。 -->
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KDM4RJ4P');</script>
+<!-- End Google Tag Manager -->
+
+<style>
+  :root { --forest: #1d2f26; --accent: #E36900; --line: #06C755; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--forest); color: #fff; padding: 24px;
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    text-align: center; line-height: 1.8;
+  }
+  .wrap { max-width: 420px; width: 100%; }
+  .logo { width: 132px; height: auto; margin-bottom: 28px; }
+  h1 { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+  p { font-size: 14px; margin: 0 0 24px; opacity: .85; }
+  .spinner {
+    width: 34px; height: 34px; margin: 0 auto 24px;
+    border: 3px solid rgba(255,255,255,.22);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .manual {
+    display: inline-block; padding: 14px 26px; border-radius: 8px;
+    background: var(--line); color: #fff; font-weight: 700;
+    text-decoration: none; font-size: 15px;
+  }
+  .note { font-size: 12px; opacity: .6; margin: 18px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDM4RJ4P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<main class="wrap">
+  <img class="logo" src="../assets/logo-white.webp" alt="RINDO" width="132" height="36">
+  <div class="spinner" aria-hidden="true"></div>
+  <h1>LINEへ移動しています</h1>
+  <p>そのままお待ちください。</p>
+  <a class="manual" id="manual" href="https://s.lmes.jp/landing-qr/2005940359-LvkQPvbd?uLand=wuEBPo">移動しない場合はこちら</a>
+  <p class="note">RINDO公式LINE｜相談無料・24時間受付</p>
+</main>
+
+<script>
+  (function () {
+    var DEST = 'https://s.lmes.jp/landing-qr/2005940359-LvkQPvbd?uLand=wuEBPo';
+    // 計測タグが送信を終えるだけの間を置いてから遷移する。
+    // 履歴を置き換えるので、LINEから戻ったときにこのページへは戻らずLPへ戻る。
+    setTimeout(function () {
+      window.location.replace(DEST);
+    }, 700);
+  })();
+</script>
+
+</body>
+</html>

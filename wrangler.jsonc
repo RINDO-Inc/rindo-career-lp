@@ -1,0 +1,23 @@
+{
+  // career.rinroad.com — 面談予約LP（静的サイト）
+  "name": "rindo-career-lp",
+  // Metaコンバージョン API のサーバー側送信を行う。静的配信は ASSETS 経由。
+  "main": "./src/index.js",
+  "compatibility_date": "2026-10-13",
+  // 検証用URLを公開しない。本番は career.rinroad.com のカスタムドメインのみで配信する。
+  // ダッシュボードでトグルをオフにしてもデプロイのたびに有効へ戻るため、ここで固定する。
+  "workers_dev": false,
+  "preview_urls": false,
+  // /thanks/ と /line/ だけはWorkerを先に通し、計測を送ってから配信する。
+  // それ以外のパスは従来どおり静的アセットが直接返るのでWorkerは動かない。
+  "run_worker_first": ["/thanks", "/thanks/*", "/line", "/line/*"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./public",
+    // 個別ファイルは末尾スラッシュなし、フォルダのindex.htmlは末尾スラッシュ付きで配信
+    // → public/thanks/index.html が /thanks/ で配信される（現在のURL構造を維持）
+    "html_handling": "auto-trailing-slash"
+    // 404ページを作る場合はここに "not_found_handling": "404-page" を追加し
+    // public/404.html を置く（未決定のため現在は標準の404）
+  }
+}

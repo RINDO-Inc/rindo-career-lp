@@ -1,0 +1,17 @@
+# 画像・フォント・CSSを長期キャッシュ（内容が変わったらファイル名を変える運用）
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/style.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+# HTMLの文字コードを明示（Netlifyは自動付与していたがWorkersは付けないため）
+/
+  Content-Type: text/html; charset=utf-8
+
+/thanks/
+  Content-Type: text/html; charset=utf-8
+
+/line/
+  Content-Type: text/html; charset=utf-8
+

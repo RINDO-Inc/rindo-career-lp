@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ご予約ありがとうございます | 林業キャリア無料相談 RINDO</title>
-<meta name="description" content="面談のご予約が完了しました。当日までの流れをご案内します。">
+<title>ご予約ありがとうございます | 林業の仕事 無料オンライン相談 RINDO</title>
+<meta name="description" content="相談のご予約が完了しました。当日までの流れをご案内します。">
 <!-- 検索結果に表示させない（予約完了者のみが到達するページのため） -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -12,11 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<!-- 予約ウィジェット（iframe）の中で開かれた場合、親ウィンドウごとこのページへ遷移させる -->
+<!-- 予約ウィジェット（iframe）の中で開かれた場合、親ウィンドウごとこのページへ遷移させる。
+     あわせてURLのクエリを落とす。Spirが付与するクエリには予約者の氏名・メールアドレス・
+     Google MeetのURL・相談内容が含まれており、そのままだとGTM経由でGA4とMetaピクセルへ
+     送信されてしまうため、計測タグが読み込まれる前に除去する。 -->
 <script>
-  if (window.top !== window.self) {
-    try { window.top.location.href = window.location.href; } catch (e) {}
-  }
+  (function () {
+    var clean = window.location.origin + window.location.pathname;
+    if (window.top !== window.self) {
+      try { window.top.location.href = clean; } catch (e) {}
+    } else if (window.location.search) {
+      try { history.replaceState(null, '', clean); } catch (e) {}
+    }
+  })();
 </script>
 
 <!-- Google Tag Manager -->
@@ -53,7 +61,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 完了メッセージ -->
 <section class="thanks">
   <div class="thanks-badge" aria-hidden="true">✓</div>
-  <h1 class="thanks-h1">ご予約ありがとうございます。<br>面談日程が確定しました。</h1>
+  <h1 class="thanks-h1">ご予約ありがとうございます。<br>相談日程が確定しました。</h1>
   <p class="thanks-lead">
     ご登録いただいたメールアドレス宛に、確定した日時とGoogle Meetの参加URLをお送りしています。<br>
     当日はお使いのスマートフォン・パソコンから、URLをタップするだけでご参加いただけます。
@@ -75,7 +83,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </li>
       <li>
         <h3>ご準備は不要です</h3>
-        <p>履歴書も、志望動機もいりません。「まだ迷っている」「話だけ聞きたい」という状態のままでお越しください。気になっていることをそのままお話しいただければ大丈夫です。</p>
+        <p>特にご準備いただくものはありません。「まだ迷っている」「話だけ聞きたい」という状態のままでお越しください。気になっていることをそのままお話しいただければ大丈夫です。</p>
       </li>
       <li>
         <h3>当日、URLから参加</h3>
